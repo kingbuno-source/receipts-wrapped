@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receipts Wrapped — your year, wrapped</title>
+<meta name="description" content="Paste your messy year notes. Get a beautiful year-in-review wrapped, powered by Netlify AI Gateway.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0714;color:#f5f0ff}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#1ed760;color:#08130c;font-weight:800;padding:5px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(38px,7vw,72px);line-height:.98;margin:16px 0 10px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff5da2,#ffb347,#1ed760);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c9bfe3;font-size:18px;max-width:640px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:#17102a;border:1px solid #2c1f4d;border-radius:20px;padding:20px}
+label{font-size:13px;font-weight:700;color:#b9a8e0;text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{width:100%;margin:6px 0 14px;background:#0f0a1f;color:#fff;border:1px solid #37265e;border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:170px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{cursor:pointer;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:16px}
+.go{background:#1ed760;color:#08130c;width:100%}.go:disabled{opacity:.5}
+.ghost{background:transparent;color:#c9bfe3;border:1px solid #37265e;width:100%;margin-top:10px}
+.card{border-radius:24px;padding:28px;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#3b1163,#7b1e5a 55%,#c2410c)}
+.card .k{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.card h2{font-size:clamp(30px,5vw,48px);margin:10px 0;line-height:1.02}
+.card p{font-size:19px;line-height:1.45}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:rgba(255,255,255,.14);border-radius:16px;padding:14px}
+.stat b{font-size:30px;display:block}.stat span{opacity:.9}
+.nav{display:flex;gap:10px;align-items:center;margin-top:14px}.nav button{background:#241743;color:#fff;padding:10px 18px}
+.dots{flex:1;text-align:center;letter-spacing:4px;color:#8f7cc0}.dots .on{color:#1ed760}
+.err{color:#ff9db1;min-height:20px}.foot{color:#8f7cc0;font-size:14px;margin-top:26px}
+.moment{font-size:20px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+</style></head><body><div class="wrap">
+<span class="badge">✦ Netlify Unwrapped · Track 2 · Year in Review</span>
+<h1>Your year,<br><em>wrapped.</em></h1>
+<p class="sub">Paste the messy notes — wins, setbacks, numbers, plot twists. Receipts Wrapped turns them into shareable year-in-review cards. Powered by <b>Netlify AI Gateway</b>.</p>
+<div class="grid">
+<section class="panel">
+<div class="row"><div><label>Your name</label><input id="name" placeholder="Kingz"></div>
+<div><label>Your role</label><input id="role" placeholder="DJ & freelancer"></div></div>
+<label>Tone</label><select id="tone"><option value="celebratory">Celebratory 🎉</option><option value="funny">Funny 😂</option><option value="honest">Honest, no hype 🪞</option></select>
+<label>Your 2026 notes</label>
+<textarea id="notes" placeholder="e.g. Played 40 gigs. Lost my laptop in March, rebuilt everything. First 1,000 followers in June. Started saving. Mum's 60th…"></textarea>
+<button class="go" id="go">Wrap my year →</button>
+<button class="ghost" id="sample">Try a sample year</button>
+<p class="err" id="err"></p>
+<p class="foot">Your notes are sent only to generate your cards. Nothing is stored.</p>
+</section>
+<section>
+<div class="card" id="card"><div><div class="k">Receipts Wrapped · 2026</div>
+<h2>Your cards will appear here</h2><p>Persona, headline stats, top moments, plot twist, lesson and a 2027 prophecy — five cards, ready to share.</p></div>
+<div class="k">Made with Netlify AI Gateway</div></div>
+<div class="nav"><button id="prev">←</button><div class="dots" id="dots"></div><button id="next">→</button></div>
+<button class="ghost" id="copy" style="display:none">Copy share caption</button>
+</section></div>
+<p class="foot">Built for Netlify Unwrapped Track 2 (Year in Review) · Core primitive: Netlify AI Gateway — every card is generated live by a model call from a Netlify Function, no API keys in the browser.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);let cards=[],i=0,caption="";
+const sample={name:"Ada",role:"indie app maker",tone:"funny",notes:"Shipped 3 apps this year, one flopped hard in February. Grew newsletter from 200 to 4,800 subscribers. Ran my first 10k in September after hating running. Moved cities in May, knew nobody, now have a Sunday football crew. Freelance income doubled but I burned out in August and took a real break for the first time. Learned to say no to bad clients."};
+$("sample").onclick=()=>{$("name").value=sample.name;$("role").value=sample.role;$("tone").value=sample.tone;$("notes").value=sample.notes;$("go").click()};
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function show(){if(!cards.length)return;$("card").innerHTML=cards[i];
+$("dots").innerHTML=cards.map((_,j)=>`<span class="${j===i?'on':''}">●</span>`).join("")}
+$("prev").onclick=()=>{i=(i-1+cards.length)%cards.length;show()};
+$("next").onclick=()=>{i=(i+1)%cards.length;show()};
+$("copy").onclick=async()=>{await navigator.clipboard.writeText(caption);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy share caption",1500)};
+$("go").onclick=async()=>{
+ $("err").textContent="";$("go").disabled=true;$("go").textContent="Wrapping your year…";
+ try{
+  const r=await fetch("/api/wrap",{method:"POST",headers:{"content-type":"application/json"},
+   body:JSON.stringify({name:$("name").value,role:$("role").value,tone:$("tone").value,notes:$("notes").value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Something went wrong");
+  const w=d.wrapped,n=esc($("name").value||"You");caption=w.caption||"";
+  cards=[
+   `<div><div class="k">${n} · 2026 Wrapped</div><h2>${esc(w.persona)}</h2><p>${esc(w.headline)}</p></div><div class="k">1 / 5 · Your persona</div>`,
+   `<div><div class="k">The numbers</div><h2>Receipts 🧾</h2><div class="stats">${(w.stats||[]).slice(0,4).map(s=>`<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div></div><div class="k">2 / 5 · Stats</div>`,
+   `<div><div class="k">Top moments</div><h2>On repeat</h2>${(w.moments||[]).map(m=>`<div class="moment">★ ${esc(m)}</div>`).join("")}</div><div class="k">3 / 5 · Moments</div>`,
+   `<div><div class="k">Plot twist</div><h2>Nobody saw it coming</h2><p>${esc(w.plotTwist)}</p><div class="k" style="margin-top:18px">The lesson</div><p>${esc(w.lesson)}</p></div><div class="k">4 / 5 · Twist & lesson</div>`,
+   `<div><div class="k">2027 prophecy 🔮</div><h2>Next year…</h2><p>${esc(w.prophecy)}</p><p style="opacity:.85">${esc(w.caption)}</p></div><div class="k">5 / 5 · Receipts Wrapped</div>`];
+  i=0;show();$("copy").style.display="block";
+ }catch(e){$("err").textContent=e.message}
+ $("go").disabled=false;$("go").textContent="Wrap my year →";
+};
+</script></body></html>
