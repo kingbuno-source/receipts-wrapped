@@ -1,0 +1,4 @@
+# Receipts Wrapped
+Paste your messy year notes → get five shareable year-in-review cards (persona, stats, top moments, plot twist, lesson, 2027 prophecy).
+Built for Netlify Unwrapped Track 2 (Year in Review). Core primitive: **Netlify AI Gateway** — `netlify/functions/wrap.mjs` calls a model via the official OpenAI SDK with gateway-injected credentials; no provider account or API key needed. Requires a credit-based Netlify plan and one production deploy for the gateway to activate.
+Run: `npm install`, deploy with Netlify CLI (`netlify deploy --prod`) or connect this repo in the Netlify UI (publish dir `public`).
