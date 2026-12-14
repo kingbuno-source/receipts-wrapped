@@ -1,0 +1,16 @@
+{
+  "name": "receipts-wrapped",
+  "version": "1.0.0",
+  "description": "Your year, wrapped \u2014 Netlify Unwrapped Track 2, powered by Netlify AI Gateway",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "openai": "^7.74.0"
+  },
+  "type": "module"
+}
